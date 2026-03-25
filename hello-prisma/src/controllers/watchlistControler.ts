@@ -13,7 +13,7 @@ const addToWatchlist = async (req:any,res:any)=>{
 
     const existingInWatchlist = await prisma.watchlistItem.findUnique({
         where:{userId_movieId:{
-                userId:userId,
+                userId:req.user.id,
                 movieId:movieId
             }}
     })
@@ -23,7 +23,7 @@ const addToWatchlist = async (req:any,res:any)=>{
 
     const watchlistItem=await prisma.watchlistItem.create({
         data:{
-            userId,
+            userId:req.user.id,
             movieId,
             status:status || "PLANNED",
             rating,

@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "bun --watch run ./src/index.ts",
+    "build": "bunx prisma generate && tsc",
     "seed:movies": "bun --watch run prisma/seed.ts"
   },
   "devDependencies": {
